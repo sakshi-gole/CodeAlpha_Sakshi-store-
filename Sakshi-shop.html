@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🌸sakshi shop🌸</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:10px}
+.card{background:white;padding:10px;border-radius:10px;margin:10px 0;text-align:center}
+.emoji{font-size:70px}
+button{background:#ff3f6c;color:white;border:none;padding:8px 15px;border-radius:5px;margin:3px}
+input{padding:8px;width:90%;border-radius:5px;border:1px solid #ccc}
+#cart{background:#fff;padding:10px;border-radius:10px;position:sticky;top:0}
+</style>
+</head>
+<body>
+<div id="cart">🛒 Cart: <b id="count">0</b> | Total: ₹<b id="total">0</b> <button onclick="order()">Order Kar</button></div>
+<h2 style="text-align:center">🌸sakshi shop🌸</h2>
+<input id="search" placeholder="🔍 Search..." onkeyup="searchPro()">
+<div class="card">
+<h3>Login</h3>
+<input id="name" placeholder="Tuz Nav Lih"><br><br>
+<button onclick="login()">Login</button>
+<p id="welcome"></p>
+</div>
+<div id="products"></div>
+<script>
+let products=[
+{name:"Watch",price:499,emoji:"⌚"},
+{name:"Dress",price:899,emoji:"👗"},
+{name:"Saree",price:1299,emoji:"🥻"},
+{name:"Handbag",price:699,emoji:"👜"},
+{name:"Earrings",price:299,emoji:"💎"}
+];
+let c=0,t=0;
+function show(list){
+let h="";
+for(let i=0;i<list.length;i++){
+h+='<div class="card"><div class="emoji">'+list[i].emoji+'</div><h3>'+list[i].name+' - ₹'+list[i].price+'</h3><button onclick="add('+list[i].price+')">Add to Cart</button></div>';
+}
+document.getElementById('products').innerHTML=h;
+}
+show(products);
+function searchPro(){
+let s=document.getElementById('search').value.toLowerCase();
+let f=[];
+for(let i=0;i<products.length;i++){ if(products[i].name.toLowerCase().includes(s)){ f.push(products[i]); } }
+show(f);
+}
+function add(price){c++;t+=price;document.getElementById('count').innerText=c;document.getElementById('total').innerText=t;alert("Add Zala!");}
+function login(){let n=document.getElementById('name').value;document.getElementById('welcome').innerText="Welcome, "+n+"!";alert("Login Zala "+n);}
+function order(){if(c==0){alert("Cart khali aahe!");}else{alert("Order Place Zala! Total ₹"+t);c=0;t=0;document.getElementById('count').innerText=0;document.getElementById('total').innerText=0;}}
+</script>
+</body>
+</html>
